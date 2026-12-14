@@ -1,0 +1,1121 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-14T08:57:45.257Z",
+  "physical_map_ref": {
+    "image": "/assets/physical_map_ref.jpg",
+    "width": 1024,
+    "height": 576,
+    "note": "用户实拍林芝巴宜卫星版实体印刷地图（UGREEN Camera 1080P 实拍校准基准）",
+    "map_bbox": {
+      "x": 86,
+      "y": 14,
+      "width": 910,
+      "height": 548
+    },
+    "frames": [
+      {
+        "id": 1,
+        "key": "kading",
+        "name": "卡定沟",
+        "x": 124,
+        "y": 198,
+        "width": 146,
+        "height": 234
+      },
+      {
+        "id": 2,
+        "key": "cuomu",
+        "name": "措木及日",
+        "x": 302,
+        "y": 24,
+        "width": 222,
+        "height": 128
+      },
+      {
+        "id": 3,
+        "key": "walnut",
+        "name": "千年核桃王",
+        "x": 282,
+        "y": 282,
+        "width": 158,
+        "height": 88
+      },
+      {
+        "id": 4,
+        "key": "niyangge",
+        "name": "尼洋阁",
+        "x": 294,
+        "y": 386,
+        "width": 186,
+        "height": 106
+      },
+      {
+        "id": 5,
+        "key": "cypress",
+        "name": "世界柏树王",
+        "x": 532,
+        "y": 78,
+        "width": 116,
+        "height": 170
+      },
+      {
+        "id": 6,
+        "key": "gala",
+        "name": "嘎拉桃花村",
+        "x": 520,
+        "y": 264,
+        "width": 142,
+        "height": 78
+      },
+      {
+        "id": 7,
+        "key": "yani",
+        "name": "雅尼湿地",
+        "x": 596,
+        "y": 412,
+        "width": 190,
+        "height": 132
+      },
+      {
+        "id": 8,
+        "key": "sejila",
+        "name": "色季拉·鲁朗林海",
+        "x": 658,
+        "y": 144,
+        "width": 112,
+        "height": 114
+      },
+      {
+        "id": 9,
+        "key": "lulang",
+        "name": "鲁朗小镇·扎西岗",
+        "x": 754,
+        "y": 30,
+        "width": 158,
+        "height": 104
+      },
+      {
+        "id": 10,
+        "key": "namcha",
+        "name": "雅鲁藏布大峡谷·南迦巴瓦",
+        "x": 782,
+        "y": 308,
+        "width": 182,
+        "height": 114
+      }
+    ]
+  },
+  "custom_samples": [],
+  "stats": {
+    "totalLocks": 95,
+    "perSpot": {
+      "世界柏树王": {
+        "count": 33,
+        "avgConfidence": 68,
+        "lastSeen": "2026-12-14T08:57:45.257Z"
+      },
+      "尼洋阁": {
+        "count": 5,
+        "avgConfidence": 71,
+        "lastSeen": "2026-12-14T08:54:17.020Z"
+      },
+      "千年核桃王": {
+        "count": 10,
+        "avgConfidence": 67,
+        "lastSeen": "2026-12-14T08:53:47.062Z"
+      },
+      "措木及日": {
+        "count": 17,
+        "avgConfidence": 64,
+        "lastSeen": "2026-12-14T08:57:37.416Z"
+      },
+      "嘎拉桃花村": {
+        "count": 8,
+        "avgConfidence": 67,
+        "lastSeen": "2026-12-14T08:54:24.579Z"
+      },
+      "卡定沟": {
+        "count": 9,
+        "avgConfidence": 75,
+        "lastSeen": "2026-12-14T08:54:12.820Z"
+      },
+      "林芝巴宜实体导览图": {
+        "count": 1,
+        "avgConfidence": 88,
+        "lastSeen": "2026-12-08T14:06:17.933Z"
+      },
+      "雅鲁藏布大峡谷·南迦巴瓦": {
+        "count": 3,
+        "avgConfidence": 66,
+        "lastSeen": "2026-12-14T08:07:54.940Z"
+      },
+      "雅尼湿地": {
+        "count": 4,
+        "avgConfidence": 77,
+        "lastSeen": "2026-12-14T08:07:48.081Z"
+      },
+      "色季拉·鲁朗林海": {
+        "count": 3,
+        "avgConfidence": 64,
+        "lastSeen": "2026-12-14T08:08:06.841Z"
+      },
+      "鲁朗小镇·扎西岗": {
+        "count": 2,
+        "avgConfidence": 63,
+        "lastSeen": "2026-12-14T08:08:16.641Z"
+      }
+    }
+  },
+  "logs": [
+    {
+      "ts": "2026-12-08T13:45:40.606Z",
+      "kind": "spot",
+      "targetId": 5,
+      "label": "世界柏树王",
+      "confidencePct": 61,
+      "marginPct": 5,
+      "sourceTag": "physical_print",
+      "via": "camera"
+    },
+    {
+      "ts": "2026-12-08T13:45:50.700Z",
+      "kind": "spot",
+      "targetId": 4,
+      "label": "尼洋阁",
+      "confidencePct": 99,
+      "marginPct": 27,
+      "sourceTag": "physical_print",
+      "via": "upload"
+    },
+    {
+      "ts": "2026-12-08T13:46:03.392Z",
+      "kind": "spot",
+      "targetId": 3,
+      "label": "千年核桃王",
+      "confidencePct": 57,
+      "marginPct": 4,
+      "sourceTag": "physical_print",
+      "via": "camera"
+    },
+    {
+      "ts": "2026-12-08T13:46:06.449Z",
+      "kind": "spot",
+      "targetId": 2,
+      "label": "措木及日",
+      "confidencePct": 82,
+      "marginPct": 14,
+      "sourceTag": "physical_print",
+      "via": "camera"
+    },
+    {
+      "ts": "2026-12-08T13:46:17.840Z",
+      "kind": "spot",
+      "targetId": 3,
+      "label": "千年核桃王",
+      "confidencePct": 66,
+      "marginPct": 5,
+      "sourceTag": "physical_print",
+      "via": "camera"
+    },
+    {
+      "ts": "2026-12-08T13:46:20.559Z",
+      "kind": "spot",
+      "targetId": 5,
+      "label": "世界柏树王",
+      "confidencePct": 69,
+      "marginPct": 3,
+      "sourceTag": "physical_print",
+      "via": "camera"
+    },
+    {
+      "ts": "2026-12-08T13:46:24.641Z",
+      "kind": "spot",
+      "targetId": 5,
+      "label": "世界柏树王",
+      "confidencePct": 74,
+      "marginPct": 4,
+      "sourceTag": "physical_print",
+      "via": "camera"
+    },
+    {
+      "ts": "2026-12-08T13:46:27.870Z",
+      "kind": "spot",
+      "targetId": 5,
+      "label": "世界柏树王",
+      "confidencePct": 74,
+      "marginPct": 8,
+      "sourceTag": "physical_print",
+      "via": "camera"
+    },
+    {
+      "ts": "2026-12-08T13:46:30.761Z",
+      "kind": "spot",
+      "targetId": 6,
+      "label": "嘎拉桃花村",
+      "confidencePct": 69,
+      "marginPct": 0,
+      "sourceTag": "physical_print",
+      "via": "camera"
+    },
+    {
+      "ts": "2026-12-08T13:46:32.290Z",
+      "kind": "spot",
+      "targetId": 5,
+      "label": "世界柏树王",
+      "confidencePct": 69,
+      "marginPct": 1,
+      "sourceTag": "physical_print",
+      "via": "camera"
+    },
+    {
+      "ts": "2026-12-08T13:46:35.180Z",
+      "kind": "spot",
+      "targetId": 1,
+      "label": "卡定沟",
+      "confidencePct": 78,
+      "marginPct": 5,
+      "sourceTag": "physical_print",
+      "via": "camera"
+    },
+    {
+      "ts": "2026-12-08T13:46:37.219Z",
+      "kind": "spot",
+      "targetId": 5,
+      "label": "世界柏树王",
+      "confidencePct": 75,
+      "marginPct": 1,
+      "sourceTag": "physical_print",
+      "via": "camera"
+    },
+    {
+      "ts": "2026-12-08T13:46:39.260Z",
+      "kind": "spot",
+      "targetId": 3,
+      "label": "千年核桃王",
+      "confidencePct": 78,
+      "marginPct": 13,
+      "sourceTag": "physical_print",
+      "via": "camera"
+    },
+    {
+      "ts": "2026-12-08T13:46:41.299Z",
+      "kind": "spot",
+      "targetId": 3,
+      "label": "千年核桃王",
+      "confidencePct": 82,
+      "marginPct": 11,
+      "sourceTag": "physical_print",
+      "via": "camera"
+    },
+    {
+      "ts": "2026-12-08T13:46:43.512Z",
+      "kind": "spot",
+      "targetId": 5,
+      "label": "世界柏树王",
+      "confidencePct": 62,
+      "marginPct": 6,
+      "sourceTag": "physical_print",
+      "via": "camera"
+    },
+    {
+      "ts": "2026-12-08T13:46:48.625Z",
+      "kind": "spot",
+      "targetId": 5,
+      "label": "世界柏树王",
+      "confidencePct": 66,
+      "marginPct": 9,
+      "sourceTag": "physical_print",
+      "via": "camera"
+    },
+    {
+      "ts": "2026-12-08T13:46:50.141Z",
+      "kind": "spot",
+      "targetId": 5,
+      "label": "世界柏树王",
+      "confidencePct": 60,
+      "marginPct": 4,
+      "sourceTag": "physical_print",
+      "via": "camera"
+    },
+    {
+      "ts": "2026-12-08T13:46:52.180Z",
+      "kind": "spot",
+      "targetId": 5,
+      "label": "世界柏树王",
+      "confidencePct": 60,
+      "marginPct": 4,
+      "sourceTag": "physical_print",
+      "via": "camera"
+    },
+    {
+      "ts": "2026-12-08T13:46:53.352Z",
+      "kind": "spot",
+      "targetId": 1,
+      "label": "卡定沟",
+      "confidencePct": 99,
+      "marginPct": 3,
+      "sourceTag": "physical_print",
+      "via": "upload"
+    },
+    {
+      "ts": "2026-12-08T13:48:39.110Z",
+      "kind": "spot",
+      "targetId": 6,
+      "label": "嘎拉桃花村",
+      "confidencePct": 63,
+      "marginPct": 6,
+      "sourceTag": "physical_print",
+      "via": "camera"
+    },
+    {
+      "ts": "2026-12-08T13:48:46.078Z",
+      "kind": "spot",
+      "targetId": 5,
+      "label": "世界柏树王",
+      "confidencePct": 69,
+      "marginPct": 9,
+      "sourceTag": "physical_print",
+      "via": "camera"
+    },
+    {
+      "ts": "2026-12-08T13:50:33.178Z",
+      "kind": "spot",
+      "targetId": 5,
+      "label": "世界柏树王",
+      "confidencePct": 65,
+      "marginPct": 6,
+      "sourceTag": "physical_print",
+      "via": "camera"
+    },
+    {
+      "ts": "2026-12-08T13:50:34.708Z",
+      "kind": "spot",
+      "targetId": 5,
+      "label": "世界柏树王",
+      "confidencePct": 65,
+      "marginPct": 7,
+      "sourceTag": "physical_print",
+      "via": "camera"
+    },
+    {
+      "ts": "2026-12-08T13:50:36.235Z",
+      "kind": "spot",
+      "targetId": 5,
+      "label": "世界柏树王",
+      "confidencePct": 65,
+      "marginPct": 6,
+      "sourceTag": "physical_print",
+      "via": "camera"
+    },
+    {
+      "ts": "2026-12-08T13:50:37.937Z",
+      "kind": "spot",
+      "targetId": 5,
+      "label": "世界柏树王",
+      "confidencePct": 65,
+      "marginPct": 7,
+      "sourceTag": "physical_print",
+      "via": "camera"
+    },
+    {
+      "ts": "2026-12-08T13:50:39.467Z",
+      "kind": "spot",
+      "targetId": 5,
+      "label": "世界柏树王",
+      "confidencePct": 64,
+      "marginPct": 7,
+      "sourceTag": "physical_print",
+      "via": "camera"
+    },
+    {
+      "ts": "2026-12-08T13:50:40.997Z",
+      "kind": "spot",
+      "targetId": 5,
+      "label": "世界柏树王",
+      "confidencePct": 64,
+      "marginPct": 7,
+      "sourceTag": "physical_print",
+      "via": "camera"
+    },
+    {
+      "ts": "2026-12-08T13:50:42.527Z",
+      "kind": "spot",
+      "targetId": 5,
+      "label": "世界柏树王",
+      "confidencePct": 64,
+      "marginPct": 7,
+      "sourceTag": "physical_print",
+      "via": "camera"
+    },
+    {
+      "ts": "2026-12-08T13:50:44.057Z",
+      "kind": "spot",
+      "targetId": 5,
+      "label": "世界柏树王",
+      "confidencePct": 65,
+      "marginPct": 7,
+      "sourceTag": "physical_print",
+      "via": "camera"
+    },
+    {
+      "ts": "2026-12-08T13:50:45.587Z",
+      "kind": "spot",
+      "targetId": 5,
+      "label": "世界柏树王",
+      "confidencePct": 64,
+      "marginPct": 7,
+      "sourceTag": "physical_print",
+      "via": "camera"
+    },
+    {
+      "ts": "2026-12-08T13:50:47.141Z",
+      "kind": "spot",
+      "targetId": 5,
+      "label": "世界柏树王",
+      "confidencePct": 65,
+      "marginPct": 7,
+      "sourceTag": "physical_print",
+      "via": "camera"
+    },
+    {
+      "ts": "2026-12-08T13:50:48.673Z",
+      "kind": "spot",
+      "targetId": 5,
+      "label": "世界柏树王",
+      "confidencePct": 65,
+      "marginPct": 7,
+      "sourceTag": "physical_print",
+      "via": "camera"
+    },
+    {
+      "ts": "2026-12-08T13:50:52.921Z",
+      "kind": "spot",
+      "targetId": 5,
+      "label": "世界柏树王",
+      "confidencePct": 65,
+      "marginPct": 7,
+      "sourceTag": "physical_print",
+      "via": "camera"
+    },
+    {
+      "ts": "2026-12-08T13:50:54.452Z",
+      "kind": "spot",
+      "targetId": 5,
+      "label": "世界柏树王",
+      "confidencePct": 65,
+      "marginPct": 7,
+      "sourceTag": "physical_print",
+      "via": "camera"
+    },
+    {
+      "ts": "2026-12-08T13:50:55.987Z",
+      "kind": "spot",
+      "targetId": 5,
+      "label": "世界柏树王",
+      "confidencePct": 65,
+      "marginPct": 6,
+      "sourceTag": "physical_print",
+      "via": "camera"
+    },
+    {
+      "ts": "2026-12-08T13:51:06.816Z",
+      "kind": "spot",
+      "targetId": 5,
+      "label": "世界柏树王",
+      "confidencePct": 65,
+      "marginPct": 7,
+      "sourceTag": "physical_print",
+      "via": "camera"
+    },
+    {
+      "ts": "2026-12-08T13:51:12.035Z",
+      "kind": "spot",
+      "targetId": 5,
+      "label": "世界柏树王",
+      "confidencePct": 66,
+      "marginPct": 7,
+      "sourceTag": "physical_print",
+      "via": "camera"
+    },
+    {
+      "ts": "2026-12-08T13:57:40.057Z",
+      "kind": "spot",
+      "targetId": 4,
+      "label": "尼洋阁",
+      "confidencePct": 79,
+      "marginPct": 66,
+      "sourceTag": "physical_print",
+      "via": "upload"
+    },
+    {
+      "ts": "2026-12-08T14:01:42.612Z",
+      "kind": "spot",
+      "targetId": 3,
+      "label": "千年核桃王",
+      "confidencePct": 64,
+      "marginPct": 8,
+      "sourceTag": "physical_print",
+      "via": "camera"
+    },
+    {
+      "ts": "2026-12-08T14:06:17.933Z",
+      "kind": "fullmap",
+      "targetId": "fullmap",
+      "label": "林芝巴宜实体导览图",
+      "confidencePct": 88,
+      "marginPct": 40,
+      "sourceTag": "physical_full",
+      "via": "upload"
+    },
+    {
+      "ts": "2026-12-08T14:06:42.032Z",
+      "kind": "spot",
+      "targetId": 1,
+      "label": "卡定沟",
+      "confidencePct": 99,
+      "marginPct": 35,
+      "sourceTag": "physical_print",
+      "via": "upload"
+    },
+    {
+      "ts": "2026-12-08T15:02:46.217Z",
+      "kind": "spot",
+      "targetId": 5,
+      "label": "世界柏树王",
+      "confidencePct": 59,
+      "marginPct": 18,
+      "sourceTag": "physical_print",
+      "via": "camera"
+    },
+    {
+      "ts": "2026-12-08T15:03:02.036Z",
+      "kind": "spot",
+      "targetId": 10,
+      "label": "雅鲁藏布大峡谷·南迦巴瓦",
+      "confidencePct": 58,
+      "marginPct": 22,
+      "sourceTag": "physical_print",
+      "via": "camera"
+    },
+    {
+      "ts": "2026-12-08T15:03:21.498Z",
+      "kind": "spot",
+      "targetId": 6,
+      "label": "嘎拉桃花村",
+      "confidencePct": 55,
+      "marginPct": 5,
+      "sourceTag": "physical_print",
+      "via": "camera"
+    },
+    {
+      "ts": "2026-12-08T15:03:23.595Z",
+      "kind": "spot",
+      "targetId": 2,
+      "label": "措木及日",
+      "confidencePct": 62,
+      "marginPct": 10,
+      "sourceTag": "physical_print",
+      "via": "camera"
+    },
+    {
+      "ts": "2026-12-08T15:03:29.193Z",
+      "kind": "spot",
+      "targetId": 2,
+      "label": "措木及日",
+      "confidencePct": 58,
+      "marginPct": 10,
+      "sourceTag": "physical_print",
+      "via": "camera"
+    },
+    {
+      "ts": "2026-12-08T15:03:32.274Z",
+      "kind": "spot",
+      "targetId": 2,
+      "label": "措木及日",
+      "confidencePct": 60,
+      "marginPct": 10,
+      "sourceTag": "physical_print",
+      "via": "camera"
+    },
+    {
+      "ts": "2026-12-08T15:03:33.533Z",
+      "kind": "spot",
+      "targetId": 2,
+      "label": "措木及日",
+      "confidencePct": 63,
+      "marginPct": 11,
+      "sourceTag": "physical_print",
+      "via": "camera"
+    },
+    {
+      "ts": "2026-12-08T15:03:37.314Z",
+      "kind": "spot",
+      "targetId": 2,
+      "label": "措木及日",
+      "confidencePct": 60,
+      "marginPct": 9,
+      "sourceTag": "physical_print",
+      "via": "camera"
+    },
+    {
+      "ts": "2026-12-08T15:03:50.894Z",
+      "kind": "spot",
+      "targetId": 2,
+      "label": "措木及日",
+      "confidencePct": 60,
+      "marginPct": 16,
+      "sourceTag": "physical_print",
+      "via": "camera"
+    },
+    {
+      "ts": "2026-12-08T15:03:58.034Z",
+      "kind": "spot",
+      "targetId": 2,
+      "label": "措木及日",
+      "confidencePct": 59,
+      "marginPct": 13,
+      "sourceTag": "physical_print",
+      "via": "camera"
+    },
+    {
+      "ts": "2026-12-08T15:04:06.718Z",
+      "kind": "spot",
+      "targetId": 1,
+      "label": "卡定沟",
+      "confidencePct": 72,
+      "marginPct": 4,
+      "sourceTag": "photo",
+      "via": "camera"
+    },
+    {
+      "ts": "2026-12-08T15:04:07.973Z",
+      "kind": "spot",
+      "targetId": 6,
+      "label": "嘎拉桃花村",
+      "confidencePct": 91,
+      "marginPct": 17,
+      "sourceTag": "physical_print",
+      "via": "camera"
+    },
+    {
+      "ts": "2026-12-08T15:04:10.213Z",
+      "kind": "spot",
+      "targetId": 5,
+      "label": "世界柏树王",
+      "confidencePct": 63,
+      "marginPct": 12,
+      "sourceTag": "physical_print",
+      "via": "camera"
+    },
+    {
+      "ts": "2026-12-08T15:04:12.733Z",
+      "kind": "spot",
+      "targetId": 2,
+      "label": "措木及日",
+      "confidencePct": 75,
+      "marginPct": 24,
+      "sourceTag": "physical_print",
+      "via": "camera"
+    },
+    {
+      "ts": "2026-12-08T15:04:14.974Z",
+      "kind": "spot",
+      "targetId": 1,
+      "label": "卡定沟",
+      "confidencePct": 66,
+      "marginPct": 6,
+      "sourceTag": "physical_print",
+      "via": "camera"
+    },
+    {
+      "ts": "2026-12-08T15:04:18.338Z",
+      "kind": "spot",
+      "targetId": 3,
+      "label": "千年核桃王",
+      "confidencePct": 63,
+      "marginPct": 4,
+      "sourceTag": "physical_print",
+      "via": "camera"
+    },
+    {
+      "ts": "2026-12-08T15:04:22.533Z",
+      "kind": "spot",
+      "targetId": 4,
+      "label": "尼洋阁",
+      "confidencePct": 58,
+      "marginPct": 32,
+      "sourceTag": "physical_print",
+      "via": "camera"
+    },
+    {
+      "ts": "2026-12-08T15:04:25.197Z",
+      "kind": "spot",
+      "targetId": 1,
+      "label": "卡定沟",
+      "confidencePct": 56,
+      "marginPct": 18,
+      "sourceTag": "photo",
+      "via": "camera"
+    },
+    {
+      "ts": "2026-12-08T15:04:27.432Z",
+      "kind": "spot",
+      "targetId": 7,
+      "label": "雅尼湿地",
+      "confidencePct": 69,
+      "marginPct": 5,
+      "sourceTag": "physical_print",
+      "via": "camera"
+    },
+    {
+      "ts": "2026-12-08T15:04:28.696Z",
+      "kind": "spot",
+      "targetId": 7,
+      "label": "雅尼湿地",
+      "confidencePct": 83,
+      "marginPct": 14,
+      "sourceTag": "physical_print",
+      "via": "camera"
+    },
+    {
+      "ts": "2026-12-08T15:04:33.738Z",
+      "kind": "spot",
+      "targetId": 10,
+      "label": "雅鲁藏布大峡谷·南迦巴瓦",
+      "confidencePct": 73,
+      "marginPct": 17,
+      "sourceTag": "physical_print",
+      "via": "camera"
+    },
+    {
+      "ts": "2026-12-08T15:04:38.214Z",
+      "kind": "spot",
+      "targetId": 8,
+      "label": "色季拉·鲁朗林海",
+      "confidencePct": 73,
+      "marginPct": 24,
+      "sourceTag": "physical_print",
+      "via": "camera"
+    },
+    {
+      "ts": "2026-12-08T15:04:42.836Z",
+      "kind": "spot",
+      "targetId": 9,
+      "label": "鲁朗小镇·扎西岗",
+      "confidencePct": 59,
+      "marginPct": 8,
+      "sourceTag": "physical_print",
+      "via": "camera"
+    },
+    {
+      "ts": "2026-12-10T16:27:23.738Z",
+      "kind": "spot",
+      "targetId": 2,
+      "label": "措木及日",
+      "confidencePct": 56,
+      "marginPct": 5,
+      "sourceTag": "physical_print",
+      "via": "camera"
+    },
+    {
+      "ts": "2026-12-10T16:28:14.568Z",
+      "kind": "spot",
+      "targetId": 1,
+      "label": "卡定沟",
+      "confidencePct": 74,
+      "marginPct": 20,
+      "sourceTag": "physical_print",
+      "via": "camera"
+    },
+    {
+      "ts": "2026-12-10T16:28:17.784Z",
+      "kind": "spot",
+      "targetId": 3,
+      "label": "千年核桃王",
+      "confidencePct": 67,
+      "marginPct": 13,
+      "sourceTag": "physical_print",
+      "via": "camera"
+    },
+    {
+      "ts": "2026-12-10T16:28:34.577Z",
+      "kind": "spot",
+      "targetId": 2,
+      "label": "措木及日",
+      "confidencePct": 60,
+      "marginPct": 11,
+      "sourceTag": "physical_print",
+      "via": "camera"
+    },
+    {
+      "ts": "2026-12-13T12:24:16.046Z",
+      "kind": "spot",
+      "targetId": 2,
+      "label": "措木及日",
+      "confidencePct": 54,
+      "marginPct": 14,
+      "sourceTag": "physical_print",
+      "via": "camera"
+    },
+    {
+      "ts": "2026-12-14T08:00:28.854Z",
+      "kind": "spot",
+      "targetId": 3,
+      "label": "千年核桃王",
+      "confidencePct": 60,
+      "marginPct": 4,
+      "sourceTag": "physical_print",
+      "via": "camera"
+    },
+    {
+      "ts": "2026-12-14T08:00:51.774Z",
+      "kind": "spot",
+      "targetId": 6,
+      "label": "嘎拉桃花村",
+      "confidencePct": 60,
+      "marginPct": 8,
+      "sourceTag": "physical_print",
+      "via": "camera"
+    },
+    {
+      "ts": "2026-12-14T08:01:01.150Z",
+      "kind": "spot",
+      "targetId": 2,
+      "label": "措木及日",
+      "confidencePct": 68,
+      "marginPct": 21,
+      "sourceTag": "physical_print",
+      "via": "camera"
+    },
+    {
+      "ts": "2026-12-14T08:01:08.424Z",
+      "kind": "spot",
+      "targetId": 5,
+      "label": "世界柏树王",
+      "confidencePct": 70,
+      "marginPct": 20,
+      "sourceTag": "physical_print",
+      "via": "camera"
+    },
+    {
+      "ts": "2026-12-14T08:01:14.584Z",
+      "kind": "spot",
+      "targetId": 8,
+      "label": "色季拉·鲁朗林海",
+      "confidencePct": 61,
+      "marginPct": 8,
+      "sourceTag": "physical_print",
+      "via": "camera"
+    },
+    {
+      "ts": "2026-12-14T08:01:25.086Z",
+      "kind": "spot",
+      "targetId": 7,
+      "label": "雅尼湿地",
+      "confidencePct": 67,
+      "marginPct": 11,
+      "sourceTag": "physical_print",
+      "via": "camera"
+    },
+    {
+      "ts": "2026-12-14T08:01:29.285Z",
+      "kind": "spot",
+      "targetId": 2,
+      "label": "措木及日",
+      "confidencePct": 71,
+      "marginPct": 14,
+      "sourceTag": "physical_print",
+      "via": "camera"
+    },
+    {
+      "ts": "2026-12-14T08:07:06.787Z",
+      "kind": "spot",
+      "targetId": 1,
+      "label": "卡定沟",
+      "confidencePct": 66,
+      "marginPct": 20,
+      "sourceTag": "photo",
+      "via": "camera"
+    },
+    {
+      "ts": "2026-12-14T08:07:17.562Z",
+      "kind": "spot",
+      "targetId": 6,
+      "label": "嘎拉桃花村",
+      "confidencePct": 60,
+      "marginPct": 9,
+      "sourceTag": "physical_print",
+      "via": "camera"
+    },
+    {
+      "ts": "2026-12-14T08:07:25.402Z",
+      "kind": "spot",
+      "targetId": 2,
+      "label": "措木及日",
+      "confidencePct": 72,
+      "marginPct": 12,
+      "sourceTag": "physical_print",
+      "via": "camera"
+    },
+    {
+      "ts": "2026-12-14T08:07:39.542Z",
+      "kind": "spot",
+      "targetId": 4,
+      "label": "尼洋阁",
+      "confidencePct": 55,
+      "marginPct": 9,
+      "sourceTag": "physical_print",
+      "via": "camera"
+    },
+    {
+      "ts": "2026-12-14T08:07:48.081Z",
+      "kind": "spot",
+      "targetId": 7,
+      "label": "雅尼湿地",
+      "confidencePct": 87,
+      "marginPct": 30,
+      "sourceTag": "physical_print",
+      "via": "camera"
+    },
+    {
+      "ts": "2026-12-14T08:07:54.940Z",
+      "kind": "spot",
+      "targetId": 10,
+      "label": "雅鲁藏布大峡谷·南迦巴瓦",
+      "confidencePct": 66,
+      "marginPct": 15,
+      "sourceTag": "physical_print",
+      "via": "camera"
+    },
+    {
+      "ts": "2026-12-14T08:08:04.880Z",
+      "kind": "spot",
+      "targetId": 6,
+      "label": "嘎拉桃花村",
+      "confidencePct": 55,
+      "marginPct": 5,
+      "sourceTag": "physical_print",
+      "via": "camera"
+    },
+    {
+      "ts": "2026-12-14T08:08:06.841Z",
+      "kind": "spot",
+      "targetId": 8,
+      "label": "色季拉·鲁朗林海",
+      "confidencePct": 59,
+      "marginPct": 7,
+      "sourceTag": "physical_print",
+      "via": "camera"
+    },
+    {
+      "ts": "2026-12-14T08:08:16.641Z",
+      "kind": "spot",
+      "targetId": 9,
+      "label": "鲁朗小镇·扎西岗",
+      "confidencePct": 67,
+      "marginPct": 18,
+      "sourceTag": "physical_print",
+      "via": "camera"
+    },
+    {
+      "ts": "2026-12-14T08:08:22.385Z",
+      "kind": "spot",
+      "targetId": 5,
+      "label": "世界柏树王",
+      "confidencePct": 63,
+      "marginPct": 7,
+      "sourceTag": "physical_print",
+      "via": "camera"
+    },
+    {
+      "ts": "2026-12-14T08:08:29.386Z",
+      "kind": "spot",
+      "targetId": 3,
+      "label": "千年核桃王",
+      "confidencePct": 66,
+      "marginPct": 22,
+      "sourceTag": "physical_print",
+      "via": "camera"
+    },
+    {
+      "ts": "2026-12-14T08:53:47.062Z",
+      "kind": "spot",
+      "targetId": 3,
+      "label": "千年核桃王",
+      "confidencePct": 58,
+      "marginPct": 12,
+      "sourceTag": "physical_print",
+      "via": "camera"
+    },
+    {
+      "ts": "2026-12-14T08:53:54.201Z",
+      "kind": "spot",
+      "targetId": 2,
+      "label": "措木及日",
+      "confidencePct": 64,
+      "marginPct": 6,
+      "sourceTag": "physical_print",
+      "via": "camera"
+    },
+    {
+      "ts": "2026-12-14T08:54:12.820Z",
+      "kind": "spot",
+      "targetId": 1,
+      "label": "卡定沟",
+      "confidencePct": 57,
+      "marginPct": 4,
+      "sourceTag": "photo",
+      "via": "camera"
+    },
+    {
+      "ts": "2026-12-14T08:54:17.020Z",
+      "kind": "spot",
+      "targetId": 4,
+      "label": "尼洋阁",
+      "confidencePct": 64,
+      "marginPct": 24,
+      "sourceTag": "physical_print",
+      "via": "camera"
+    },
+    {
+      "ts": "2026-12-14T08:54:23.320Z",
+      "kind": "spot",
+      "targetId": 5,
+      "label": "世界柏树王",
+      "confidencePct": 55,
+      "marginPct": 7,
+      "sourceTag": "physical_print",
+      "via": "camera"
+    },
+    {
+      "ts": "2026-12-14T08:54:24.579Z",
+      "kind": "spot",
+      "targetId": 6,
+      "label": "嘎拉桃花村",
+      "confidencePct": 84,
+      "marginPct": 23,
+      "sourceTag": "physical_print",
+      "via": "camera"
+    },
+    {
+      "ts": "2026-12-14T08:57:37.416Z",
+      "kind": "spot",
+      "targetId": 2,
+      "label": "措木及日",
+      "confidencePct": 61,
+      "marginPct": 11,
+      "sourceTag": "physical_print",
+      "via": "camera"
+    },
+    {
+      "ts": "2026-12-14T08:57:45.257Z",
+      "kind": "spot",
+      "targetId": 5,
+      "label": "世界柏树王",
+      "confidencePct": 64,
+      "marginPct": 16,
+      "sourceTag": "physical_print",
+      "via": "camera"
+    }
+  ]
+}

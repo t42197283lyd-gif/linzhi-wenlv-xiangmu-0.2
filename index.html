@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>漫游林芝 · 藏韵巴宜 AR 互动导览演示</title>
+  <link rel="stylesheet" href="./style.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./vendor/three.module.js"
+      }
+    }
+  </script>
+</head>
+<body>
+  <svg width="0" height="0" aria-hidden="true" style="position:absolute">
+    <defs>
+      <linearGradient id="padPink" x2="0" y2="1">
+        <stop stop-color="#fff"/><stop offset="1" stop-color="#ffacc7"/>
+      </linearGradient>
+      <path id="padArrow" d="M3 16 10.4 5.5Q12 3.4 13.6 5.5L21 16Q22 18.5 19.5 18L12 15 4.5 18Q2 18.5 3 16Z"/>
+      <g id="skill-monkey" transform="rotate(-16 32 32)">
+        <path fill="#cb672d" d="M23 16h18v6c21 10 12 30 3 35H20C8 50 5 30 23 22Z"/>
+        <path fill="#ffbf52" d="M12 32q20 6 40 0v9q-20 6-40 0Z"/>
+        <path fill="#ca3449" d="M17 11q15-9 30 0l-3 9H20ZM32 25l12 12-12 13-12-13Z"/>
+        <path stroke="#ffedac" d="M19 18h26M31 33v8m-4-4h9"/>
+      </g>
+      <g id="skill-yak">
+        <path fill="#ffe1a3" d="M24 32Q1 32 4 7q6 15 23 13M40 32Q63 32 60 7q-6 15-23 13"/>
+        <path fill="#684054" d="M13 24 24 11l8 5 8-5 11 13-6 23-13 9-13-9Z"/>
+        <path fill="#ffc8bd" d="M21 45q11-10 22 0l-2 9q-9 5-18 0Z"/>
+        <path d="m20 29 7 4m17-4-7 4M28 48v2m8-2v2" stroke-width="3"/>
+      </g>
+      <g id="skill-leopard">
+        <path fill="#fbad47" d="M19 25C10 2 47-3 44 21 65 15 66 44 48 43 57 62 30 66 28 49 14 67-2 43 14 36-2 26 9 14 19 25Z"/>
+        <path fill="#ff8e9b" d="M25 25C20 9 43 10 38 26 53 18 58 38 42 37 53 51 31 57 30 42 19 55 10 37 24 34 8 28 18 17 25 25Z"/>
+        <circle cx="32" cy="33" r="7" fill="#ffdf71"/>
+      </g>
+      <g id="skill-muskdeer">
+        <path fill="#60cba3" d="M31 24Q4 27 7 6q18 1 24 18ZM33 24Q32 6 53 3q1 20-20 21Z"/>
+        <path fill="#168879" d="M21 19h22l-3 7Q69 57 32 58-5 57 24 26Z"/>
+        <path d="M20 24h24M32 32l10 10-10 10-10-10Z" fill="#ffcb67"/>
+        <path d="M28 42h8m-4-4v8"/>
+      </g>
+      <g id="skill-deer">
+        <path fill="#fa699e" d="M15 45Q14 15 41 5l-1 9 10-2Q44 35 15 45Z"/>
+        <path fill="#ffb5ce" d="M21 49q14-18 38-17l-5 8 6 3Q44 56 21 49ZM10 34Q0 21 11 9l2 5 6-3Q21 24 10 34Z"/>
+        <path d="M5 55q10-2 20-13M19 58l16-4" fill="none"/>
+      </g>
+    </defs>
+  </svg>
+  <div class="app-shell" id="appShell">
+    <!-- 唯一主舞台：所有交互点均集成于 AR 屏幕内 -->
+    <main class="stage-column">
+      <div class="stage-bg-ornament"></div>
+
+      <div class="phone-bezel landscape" id="phoneBezel">
+        <div class="phone-notch"></div>
+        <div class="phone-screen" id="phoneScreen">
+          <!-- 真实摄像头 -->
+          <video id="camera-feed" autoplay playsinline muted></video>
+          <!-- WebGL AR 主画布 -->
+          <canvas id="ar-canvas"></canvas>
+
+          <!-- 屏幕内全量 AR HUD 交互层 -->
+          <div class="ar-hud">
+            <div>
+              <!-- 模式1 顶部栏：WebAR 浏览器栏（含实景镜头 / 横竖屏 / 工具抽屉） -->
+              <header class="webar-header" id="webarHeader">
+                <button class="webar-btn" id="btnOverviewInPhone" title="返回全景扫描">✕</button>
+                <div class="webar-title-box">
+                  <div class="webar-title">「漫游林芝」藏韵巴宜AR交互设计</div>
+                  <div class="webar-domain">ar.nyingchi-tour.xizang</div>
+                </div>
+                <div class="webar-right-btns">
+                  <button class="webar-pill-btn" id="btnCamWebar" title="开启/关闭真实摄像头">📷 实景</button>
+                  <button class="webar-btn" id="btnOrientWebar" title="切换横屏/竖屏展示">⇄</button>
+                  <button class="webar-btn" id="btnOpenDrawerWebar" title="AR 气象氛围联动">⋯</button>
+                </div>
+              </header>
+
+              <!-- 模式2 顶部栏：IP 小人服务大厅胶囊栏 -->
+              <header class="miniprogram-header hidden" id="miniHeader">
+                <div class="mp-top-row">
+                  <div class="mp-capsule">
+                    <button id="btnMpHome" title="回到地图扫描">⌂</button>
+                    <span class="sep"></span>
+                    <button id="btnMpBlossom" title="祈福出招">❀ 出招</button>
+                    <span class="sep"></span>
+                    <button id="btnMpAuto">自动演示</button>
+                  </div>
+                  <div class="mp-actions">
+                    <button class="mp-pill-btn" id="btnOrientMini" title="切换横屏/竖屏">竖屏</button>
+                    <button class="mp-pill-btn" id="btnMpCam">📷 实景</button>
+                    <button class="mp-pill-btn" id="btnOpenDrawerMini" title="AR 气象氛围联动">⋯</button>
+                  </div>
+                </div>
+                <div class="mp-creator-row">
+                  <div class="mp-creator-badge">
+                    <div class="mp-avatar">藏</div>
+                    <span class="mp-creator-name">林芝文旅 · 藏韵AR</span>
+                    <span class="mp-creator-tag">雪域版</span>
+                  </div>
+                </div>
+              </header>
+
+              <!-- 屏内双模式快速切换胶囊 -->
+              <div style="display:flex; justify-content:center;">
+                <div class="inphone-mode-tabs">
+                  <button class="inphone-mode-btn active" data-mode="map">地图扫描AR</button>
+                  <button class="inphone-mode-btn" data-mode="tabletop">IP服务大厅</button>
+                </div>
+              </div>
+
+              <!-- 真实摄像头 AR 实景识别状态条（开启摄像头后自动显示） -->
+              <div class="real-cam-bar hidden" id="realCamStatusBar">
+                <span class="live-dot"></span>
+                <span class="real-cam-msg" id="realCamMsg">自动识别中 · 请对准真实林芝地图</span>
+                <button class="real-cam-btn" id="btnRescanRealMap" title="重新扫描真实地图">↻ 重扫</button>
+              </div>
+            </div>
+
+            <!-- 统一右侧信息规划栈：横屏下将实况条 + 实景影像窗 + 景点目录卡整齐规划于右侧，左侧完整留给 3D 浮空景 -->
+            <div class="ar-right-stack" id="arRightStack">
+              <!-- 屏内实时时间 · 温度 · 天气 · 影像快捷条（框内无锚定位时隐藏） -->
+              <div class="ar-telemetry-wrap hidden" id="arTelemetryWrap">
+                <div class="ar-telemetry-ribbon" id="arTelemetryRibbon">
+                  <span class="tel-item tel-clock" id="hudClock">--:--:--</span>
+                  <span class="tel-sep"></span>
+                  <span class="tel-item tel-weather" id="hudWeather">☀ --°C</span>
+                  <span class="tel-sep"></span>
+                  <span class="tel-item tel-loc" id="hudTelemetryLoc">林芝·巴宜</span>
+                  <button class="tel-media-btn" id="btnHudOpenMedia" title="打开林芝实景影像窗口">▶ 影像</button>
+                </div>
+              </div>
+
+              <!-- 屏内浮空 AR 实景影像播放器（支持 林芝.mp4 航拍视频 + 十景实景轮播） -->
+              <div class="ar-media-overlay hidden" id="arMediaOverlay">
+                <div class="ar-media-card">
+                  <div class="ar-media-head">
+                    <div class="ar-media-title">
+                      <span class="live-dot"></span>
+                      <span id="arMediaTitle">林芝实景影像 · 实时同步</span>
+                    </div>
+                    <button class="ar-close-spot" id="btnCloseMediaOverlay" title="关闭影像窗口">✕</button>
+                  </div>
+                  <div class="ar-media-tabs">
+                    <button class="ar-media-tab active" id="tabMediaVideo" data-media-src="video">🎬 景区专属实景</button>
+                    <button class="ar-media-tab" id="tabMediaPhoto" data-media-src="gallery">📡 景区实时景像</button>
+                  </div>
+                  <div class="ar-media-stage">
+                    <video id="arPipVideo" src="/media/linzhi.mp4" playsinline loop muted preload="metadata"></video>
+                    <div class="ar-gallery-stage hidden" id="arGalleryStage">
+                      <img id="arGalleryImg" alt="林芝景区实景" />
+                      <div class="ar-gallery-caption" id="arGalleryCaption"></div>
+                    </div>
+                    <div class="ar-media-hud-tag" id="arMediaHudTag">LIVE · 2985m</div>
+                  </div>
+                  <div class="ar-media-controls">
+                    <button class="ar-media-ctrl-btn" id="btnArVidPlay">⏸ 暂停</button>
+                    <button class="ar-media-ctrl-btn" id="btnArVidMute">🔇 静音</button>
+                    <button class="ar-media-ctrl-btn" id="btnArGalleryNext">⏭ 下一景</button>
+                    <span class="ar-media-telemetry" id="arMediaTelemetry">--:-- · --°C</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 3D 浮空地标交互目录与祥云气泡 -->
+              <section class="floating-ar-panel hidden" id="floatingArPanel">
+                <div class="ar-spot-banner">
+                  <div class="ar-spot-banner-left">
+                    <div class="ar-spot-code" id="hudSpotCode">04</div>
+                    <div>
+                      <div class="ar-spot-title" id="hudSpotName">尼洋阁</div>
+                      <div class="ar-spot-sub" id="hudSpotSub">藏东南文化遗产博物馆</div>
+                    </div>
+                  </div>
+                  <div class="ar-spot-badges">
+                    <span class="ar-grade-pill" id="hudSpotGrade">3A · 2985m</span>
+                    <button class="ar-close-spot" id="btnCloseSpot" title="返回全景地图">✕</button>
+                  </div>
+                </div>
+                <div class="ar-directory-row">
+                  <div class="ar-tab-list" id="hudTabList"></div>
+                  <div class="ar-speech-bubble">
+                    <div class="ar-bubble-top">
+                      <img class="ar-bubble-thumb" id="hudSpotPhoto" alt="景区实景" title="点击查看高清实景" />
+                      <div>
+                        <div class="ar-bubble-heading" id="hudBubbleTitle"></div>
+                        <div class="ar-bubble-body" id="hudBubbleBody"></div>
+                      </div>
+                    </div>
+                    <div class="ar-bubble-foot">
+                      <span id="hudSpotSeason"></span>
+                      <span id="hudSpotAccent"></span>
+                    </div>
+                  </div>
+                </div>
+              </section>
+            </div>
+
+            <!-- 屏内悬浮工具抽屉（摄像头检测/切换、选图识别、AR气象联动、十景直达） -->
+            <div class="inscreen-drawer hidden" id="inscreenDrawer">
+              <div class="drawer-head">
+                <span>❖ 藏韵 AR 交互工具箱</span>
+                <button class="ar-close-spot" id="btnCloseDrawer" title="收起工具箱">✕</button>
+              </div>
+
+              <div class="drawer-section drawer-section-hidden">
+                <div class="drawer-label">摄像头、实物基准库与后台识别记录</div>
+                <div class="drawer-cam-row">
+                  <select class="cam-select" id="cameraSelect" title="选择可用摄像头">
+                    <option value="">待检测摄像头…</option>
+                  </select>
+                  <button class="drawer-mini-btn" id="btnDetectCameras">🔍 检测</button>
+                  <button class="drawer-mini-btn accent" id="btnUploadRecognize">🖼 选图识别</button>
+                  <input type="file" id="imageRecognizeInput" accept="image/*" style="display:none;" />
+                </div>
+                <div class="drawer-cam-row" style="grid-template-columns: 1fr auto;">
+                  <div class="cam-detect-status" id="visionRegistryStatus">后台实物基准：加载中…</div>
+                  <button class="drawer-mini-btn" id="btnEnrollPhysical" title="将当前实景镜头画面录入后台样本库，持续提升识别稳定度">📌 录入实物</button>
+                </div>
+                <div class="cam-detect-status" id="cameraDetectStatus">支持实景摄像头连续识图，或选图自动识别进入场景</div>
+              </div>
+
+              <div class="drawer-section">
+                <div class="drawer-label">AR 气象氛围联动</div>
+                <div class="wx-fx-bar" style="margin-bottom:0;">
+                  <button class="wx-fx-btn active" data-wx-fx="live">实况</button>
+                  <button class="wx-fx-btn" data-wx-fx="clear">☀晴</button>
+                  <button class="wx-fx-btn" data-wx-fx="mist">☁云雾</button>
+                  <button class="wx-fx-btn" data-wx-fx="snow">❄飞雪</button>
+                  <button class="wx-fx-btn" id="btnRefreshWeather" title="刷新林芝实况气象">↻ 刷新</button>
+                </div>
+              </div>
+
+              <div class="drawer-section drawer-section-hidden" id="drawerSpotsSection">
+                <div class="drawer-label">巴宜十景快速锚定</div>
+                <div class="drawer-spots-grid" id="spotsGrid"></div>
+              </div>
+
+              <div class="drawer-section drawer-section-hidden hidden" id="drawerIpSection">
+                <div class="drawer-label">5 大 IP 角色与技能说明</div>
+                <div class="drawer-ip-list" id="ipRosterGrid"></div>
+              </div>
+            </div>
+
+            <!-- 自动演示实时字幕 -->
+            <div class="showcase-caption" id="showcaseCaption"></div>
+
+            <!-- 模式二：IP 小人服务大厅 · 2分钟存活争霸专属屏内 HUD -->
+            <div class="ip-hall-hud hidden" id="ipHallHud">
+              <div class="ip-match-topbar">
+                <div class="ip-timer-pill" id="ipTimerPill">⏱ 02:00</div>
+                <div class="ip-survivor-strip" id="ipSurvivorStrip"></div>
+                <button class="ip-mini-select-btn" id="btnOpenIpSelect" title="返回角色选择">👤 换角色</button>
+                <button class="ip-mini-restart" id="btnIpMiniRestart" title="重开 2:00 争霸">↻</button>
+              </div>
+
+              <div class="ip-territory-bar" id="ipTerritoryBar"></div>
+
+              <div class="ip-controls-layer">
+                <div class="ip-dpad" id="ipDpad">
+                  <button class="dpad-btn up" data-dir="up" aria-label="向上"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#padArrow"/></svg></button>
+                  <button class="dpad-btn left" data-dir="left" aria-label="向左"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#padArrow"/></svg></button>
+                  <button class="dpad-btn center" id="btnDpadCenter" title="回到玩家视角"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke-width="2"/><path d="M12 6 17 12 12 18 7 12Z"/></svg></button>
+                  <button class="dpad-btn right" data-dir="right" aria-label="向右"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#padArrow"/></svg></button>
+                  <button class="dpad-btn down" data-dir="down" aria-label="向下"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#padArrow"/></svg></button>
+                </div>
+
+                <button class="ip-attack-btn" id="btnIpAttack" title="释放角色专属攻击 (空格 / J)">
+                  <svg viewBox="0 0 64 64" aria-hidden="true" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <use id="ipSkillIcon" href="#skill-monkey"/>
+                  </svg>
+                  <span id="ipAtkSkillName">扔青稞酒</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- 模式二进入界面：IP 服务大厅角色选择界面（颊红偏白冰川磨砂玻璃） -->
+            <div class="ip-select-overlay hidden" id="ipSelectOverlay">
+              <div class="ip-select-panel">
+                <div class="ip-select-head">
+                  <div class="ip-select-title-row">
+                    <span class="ip-select-badge">林芝文旅 · 5 大雪域萌主</span>
+                    <h2 class="ip-select-title">选择你的专属 IP 角色</h2>
+                  </div>
+                  <p class="ip-select-sub">挑选一位林芝守护灵进入 3D 藏韵服务大厅，开启 2 分钟五大景区浮空争霸</p>
+                </div>
+
+                <div class="ip-select-cards" id="ipSelectCards"></div>
+
+                <div class="ip-select-detail">
+                  <div class="ip-sel-hero">
+                    <img class="ip-sel-avatar" id="ipSelAvatar" src="./assets/ip/monkey.jpg" alt="已选角色" />
+                    <div class="ip-sel-info">
+                      <div class="ip-sel-name-row">
+                        <span class="ip-sel-name" id="ipSelName">桃毛毛</span>
+                        <span class="ip-sel-skill" id="ipSelSkill">扔青稞酒</span>
+                      </div>
+                      <div class="ip-sel-desc" id="ipSelDesc">抛掷藏地青稞酒坛，砸裂溅射金色酒花</div>
+                    </div>
+                  </div>
+                  <div class="ip-sel-stats">
+                    <div class="ip-stat-row">
+                      <span>移速</span>
+                      <div class="ip-stat-track"><div class="ip-stat-fill" id="ipStatSpeed"></div></div>
+                    </div>
+                    <div class="ip-stat-row">
+                      <span>攻击</span>
+                      <div class="ip-stat-track"><div class="ip-stat-fill dmg" id="ipStatDmg"></div></div>
+                    </div>
+                    <div class="ip-stat-row">
+                      <span>射程</span>
+                      <div class="ip-stat-track"><div class="ip-stat-fill rng" id="ipStatRange"></div></div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="ip-select-actions">
+                  <button class="ip-enter-btn" id="btnEnterIpHall">⚔ 选定「桃毛毛」进入大厅</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- 扫描取景框（框外4片无缝渐变覆盖层 + 框内绝对零遮挡透明镂空，识别成功后渐变覆盖层自动消失！） -->
+            <div class="scan-overlay" id="scanOverlay">
+              <div class="scan-outer-veil" id="scanOuterVeil">
+                <div class="scan-veil-pane" id="scanVeilTop"></div>
+                <div class="scan-veil-pane" id="scanVeilBottom"></div>
+                <div class="scan-veil-pane" id="scanVeilLeft"></div>
+                <div class="scan-veil-pane" id="scanVeilRight"></div>
+              </div>
+              <div class="scan-prompt-top" id="scanPromptTop">请对准林芝巴宜藏式版画识别图</div>
+              <div class="scan-box" id="scanBox">
+                <span class="scan-corner tl"></span>
+                <span class="scan-corner tr"></span>
+                <span class="scan-corner bl"></span>
+                <span class="scan-corner br"></span>
+                <div class="scan-beam"></div>
+                <div class="scan-center-brand">
+                  <div class="scan-ring-loader" id="scanLoader" style="display:none;">
+                    <span class="pct" id="scanPct">扫描</span>
+                    <span class="sub">等待地图</span>
+                  </div>
+                  <div class="scan-brand-label">NYINGCHI · 藏韵AR</div>
+                </div>
+              </div>
+              <div class="scan-prompt-bottom" id="scanPromptBottom">将实体地图版画放入框内 · 未识别到地图不会强行生成</div>
+            </div>
+
+            <!-- 底部水印与拍照快门栏 -->
+            <footer class="ar-footer">
+              <div class="engine-watermark">
+                <strong>TIBETAN AR</strong>
+                Powered by 林芝藏韵引擎
+              </div>
+              <button class="footer-side-btn" id="btnFooterMapStyle">
+                <span class="ico">🗺</span>
+                <span id="footerMapStyleTxt">藏金极简图</span>
+              </button>
+              <div class="shutter-wrap">
+                <span class="shutter-label">轻触拍照</span>
+                <button class="shutter-btn" id="btnShutter" title="拍摄 AR 藏韵明信片">
+                  <span class="shutter-inner">❖</span>
+                </button>
+              </div>
+              <button class="footer-side-btn" id="btnFooterAuto">
+                <span class="ico">▶</span>
+                <span id="footerAutoTxt">自动演示</span>
+              </button>
+            </footer>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- 2 分钟争霸赛冠军结算弹窗 -->
+  <div class="snapshot-modal" id="matchResultModal">
+    <div class="snapshot-dialog match-result-dialog">
+      <div class="deck-label" style="margin-bottom:0;">
+        <span>🏆 2 分钟景区争霸赛结算</span>
+        <span class="en">SURVIVAL WINNER</span>
+      </div>
+      <div class="winner-hero" id="winnerHero">
+        <img id="winnerAvatar" src="./assets/ip/monkey.jpg" alt="获胜角色" />
+        <div>
+          <div class="winner-badge">存活最多 · 本局冠军</div>
+          <div class="winner-name" id="winnerName">桃毛毛</div>
+          <div class="winner-sub" id="winnerSub">存活 5 只 · 你的击败数：0</div>
+        </div>
+      </div>
+      <div class="ranking-list" id="rankingList"></div>
+      <div class="snapshot-actions">
+        <button id="btnPlayAgain" class="win-primary-btn">⚔ 再战 2:00</button>
+        <button id="btnCloseResult">继续漫游大厅</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 拍照留念预览弹窗 -->
+  <div class="snapshot-modal" id="snapshotModal">
+    <div class="snapshot-dialog">
+      <div class="deck-label" style="margin-bottom:0;">
+        <span>❖ 藏韵林芝 · AR 纪念明信片</span>
+        <span class="en">SNAPSHOT READY</span>
+      </div>
+      <img id="snapshotPreview" alt="AR 纪念照片" />
+      <div class="snapshot-actions">
+        <a id="snapshotDownload" download="林芝藏韵AR打卡.png">保存高清明信片</a>
+        <button id="btnCloseSnapshot">继续漫游</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
