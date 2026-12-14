@@ -40,3 +40,8 @@ node server.js
 - [林芝文旅项目 0.2](https://github.com/t42197283lyd-gif/linzhi-wenlv-xiangmu-0.2)
 
 默认启动端口不同，两个版本可同时运行对比。
+## Cloudflare Workers 部署
+
+连接 GitHub 仓库，根目录保持 /，部署命令使用 npx wrangler deploy。仓库内 wrangler.jsonc 会自动构建并上传 dist 中的网页资源，并启用 workers.dev 地址。
+
+云端支持地图、模型、角色互动、内置识别基准和天气接口。视频仍需另配云端存储地址，当前不含本地 MP4。云端识别日志与新样本暂不持久保存，本地 server.js 功能不受影响。
